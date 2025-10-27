@@ -24,7 +24,7 @@ module Api
             Rails.cache.write("short_code:#{decode_params[:short_code]}", @url.original_url, expires_in: 30.days)
             render_success({ original_url: @url.original_url, cache: "miss" })
           else
-            render_error("Short code not found", :not_found)
+            render_error([ "Short code not found" ], :not_found)
           end
         end
       end

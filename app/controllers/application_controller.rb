@@ -1,5 +1,5 @@
 class ApplicationController < ActionController::API
-  rescue_from ActionController::RateLimitExceeded, with: :render_rate_limit_exceeded
+  rescue_from ActionController::TooManyRequests, with: :render_rate_limit_exceeded
   private
 
   def render_success(data, status = :ok)
@@ -11,6 +11,6 @@ class ApplicationController < ActionController::API
   end
 
   def render_rate_limit_exceeded
-    render_error("Rate limit exceeded", :too_many_requests)
+    render_error([ "Rate limit exceeded" ], :too_many_requests)
   end
 end
