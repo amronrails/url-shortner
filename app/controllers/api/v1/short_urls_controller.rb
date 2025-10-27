@@ -15,12 +15,12 @@ module Api
       def decode
         cached_url = Rails.cache.read(decode_params[:short_code])
         if cached_url.present?
-          render_success({ original_url: cached_url, cache: "hit" }, :ok)
+          render_success({ original_url: cached_url, cache: "hit" })
         else
           @url = ShortUrl.find_by_short_code(decode_params[:short_code])
           if @url.present?
             Rails.cache.write(decode_params[:short_code], @url.original_url, expires_in: 30.days)
-            render_success({ original_url: @url.original_url, cache: "miss" }, :ok)
+            render_success({ original_url: @url.original_url, cache: "miss" })
           else
             render_error("Short code not found", :not_found)
           end
