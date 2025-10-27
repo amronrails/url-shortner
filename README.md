@@ -42,7 +42,7 @@ A high-performance URL shortener service built with Ruby on Rails 8.1, featuring
 
 1. **Clone the repository**:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/amronrails/url-shortner.git 
    cd url-shortner
    ```
 
