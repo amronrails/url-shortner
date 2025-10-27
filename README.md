@@ -17,9 +17,9 @@ A high-performance URL shortener service built with Ruby on Rails 8.1, featuring
 │   Rails API     │    │   PostgreSQL    │    │     Redis       │
 │   (Port 3000)   │◄──►│   (Port 5432)   │    │   (Port 6379)   │
 │                 │    │                 │    │                 │
-│ • Rate Limiting │    │ • URL Storage   │    │ • Cache Layer   │
-│ • Base-62 Encode│    │ • Unique Indexes│    │ • 30-day TTL    │
-│ • Validation    │    │ • Data Integrity│    │ • LRU Eviction  │
+│ • Api Layer     │    │ • Storage Layer │    │ • Cache Layer   │
+│ • Encode Url    │    │ • Unique Indexes│    │ • 30-day TTL    │
+│ • Decode key    │    │                 │    │ • LRU Eviction  │
 └─────────────────┘    └─────────────────┘    └─────────────────┘
 ```
 

@@ -3,7 +3,7 @@ class ShortUrl < ApplicationRecord
   after_create :set_short_code
 
   ## validations
-  validates :original_url, presence: true, uniqueness: true, length: { maximum: 2048 }
+  validates :original_url, presence: true, uniqueness: true, length: { maximum: 2048 }, format: { with: URI.regexp }
   validate :original_url_format
 
   def self.find_by_short_code(short_code)

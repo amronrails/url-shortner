@@ -1,9 +1,11 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-# one:
-#   original_url: MyString
-#   short_code: MyString
+one:
+  id: 1
+  original_url: https://hiring.oivan.vn/assignment/f6fba6c45602a7571357d971156b2426
+  short_code: "1"
 
-# two:
-#   original_url: MyString
-#   short_code: MyString
+two:
+  id: 2
+  original_url: https://bitsnpixels.io
+  short_code: "2"
