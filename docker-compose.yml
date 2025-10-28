@@ -6,18 +6,24 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: url_shortner_development
-    ports:
-      - 5432:5432
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    networks:
+      - url_shortner_network
   redis:
     image: redis:7
     restart: unless-stopped
-    ports:
-      - 6379:6379
     command: ["redis-server", "--maxmemory", "1gb", "--maxmemory-policy", "allkeys-lru"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 2s
+      retries: 5
+      start_period: 30s
     volumes:
       - redis_data:/data
+    networks:
+      - url_shortner_network
   app:
     build:
       context: .
@@ -32,14 +38,21 @@ services:
       RAILS_ENV: development
       DATABASE_HOST: db
       DATABASE_NAME: url_shortner_development
+      TEST_DATABASE_NAME: url_shortner_test
       DATABASE_USERNAME: postgres
       DATABASE_PASSWORD: postgres
       REDIS_URL: redis://redis:6379/0
     volumes:
       - .:/app
       - bundle_cache:/usr/local/bundle
+    networks:
+      - url_shortner_network
 
 volumes:
   postgres_data:
   redis_data:
   bundle_cache: 
+
+networks:
+  url_shortner_network:
+    driver: bridge
