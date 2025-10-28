@@ -61,7 +61,7 @@ test:
   username: <%= ENV["DATABASE_USERNAME"] || "postgres" %>
   password: <%= ENV["DATABASE_PASSWORD"] || "postgres" %>
   port: <%= ENV["DATABASE_PORT"] || 5432 %>
-  database: <%= ENV["DATABASE_NAME"] || "url_shortner_test" %>
+  database: <%= ENV["TEST_DATABASE_NAME"] || "url_shortner_test" %>
 
 # As with config/credentials.yml, you never want to store sensitive information,
 # like your database password, in your source code. If your source code is

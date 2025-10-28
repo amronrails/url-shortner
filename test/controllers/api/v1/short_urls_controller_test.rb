@@ -22,5 +22,8 @@ class Api::V1::ShortUrlsControllerTest < ActionDispatch::IntegrationTest
     get "/api/v1/short_urls/decode", params: { short_url: { short_code: short_url.short_code } }
     assert_response :success
     assert_equal @url, Rails.cache.read("short_code:#{short_url.short_code}")
+    get "/api/v1/short_urls/decode", params: { short_url: { short_code: short_url.short_code } }
+    assert_response :success
+    assert_equal "hit", JSON.parse(response.body)["data"]["cache"]
   end
 end

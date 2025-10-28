@@ -15,7 +15,7 @@ module Api
       end
 
       def decode
-        cached_url = Rails.cache.read(decode_params[:short_code])
+        cached_url = Rails.cache.read("short_code:#{decode_params[:short_code]}")
         if cached_url.present?
           render_success({ original_url: cached_url, cache: "hit" })
         else
